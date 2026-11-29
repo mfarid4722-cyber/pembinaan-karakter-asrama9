@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SIMKIP USK | Sistem Informasi Asrama KIP-K</title>
+<title>PROGRAM ASRAMA USK 218-311| KOPMA B LANTAI 3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d4ed8'/%3E%3Cpath d='M32 12 46 18v12c0 9-6 15-14 18-8-3-14-9-14-18V18z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{--b:#1d4ed8;--b2:#1e3a8a;--bl:#eff6ff;--bd:#dbeafe;--t:#0f172a;--m:#64748b;--r:#dc2626;--g:#15803d;--y:#b45309}
@@ -165,7 +165,7 @@ function header(){const u=U.u,nm=u?(u.role==='peserta'?(me()?.nama||'Peserta'):S
 
 function vHome(){const k=kasT(),hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date().getDay()];
  const info=S.informasi.filter(i=>!i.targetNpm||i.targetNpm==='ALL');
- return `<section class="hero"><div class="hh"><span class="fl">${logo(68)}</span><div><h1>Sistem Informasi Asrama KIP-K USK</h1><p>Periode Oktober 2026 – Juni 2027</p></div></div>
+ return `<section class="hero"><div class="hh"><span class="fl">${logo(68)}</span><div><h1>Sistem Informasi Program Asrama KIP-K USK</h1><p>Periode Oktober 2026 – Juni 2027</p></div></div>
  <div class="stats"><div><b>${S.peserta.length}</b><span>Jumlah Penghuni</span></div><div><b>${rp(k.s)}</b><span>Saldo Kas Asrama</span></div><div><b>${hari}</b><span>Hari Ini</span></div></div>
  ${U.u?'':'<button class="btn" onclick="A.lg()">Masuk ke Portal</button>'}</section>
  <div class="card"><h2>Program Pembinaan</h2><div class="grid">${S.programs.map(p=>`<div class="note"><b>${esc(p.judul)}</b><div>${esc(p.deskripsi)}</div></div>`).join('')}</div></div>
@@ -226,7 +226,7 @@ function loginForm(){return `<form onsubmit="A.login(event)"><div class="tc">${l
 function render(){
  const an=U.an;U.an=false;let v='';if(U.view!=='home'&&!U.u)U.view='home';
  v=U.view==='peserta'?vPeserta():U.view==='admin'?vAdmin():U.view==='bendahara'?vBend():vHome();
- $('#app').innerHTML=header()+`<main class="wrap${an?' an':''}">${v}</main><footer>${logo(32)}<br>SIMKIP USK · Universitas Syiah Kuala, Darussalam, Banda Aceh</footer>`+(U.modal?`<div class="ov" onclick="if(event.target===this)A.cm()"><div class="md">${U.modal}</div></div>`:'');
+ $('#app').innerHTML=header()+`<main class="wrap${an?' an':''}">${v}</main><footer>${logo(32)}<br>Created by Farid· Universitas Syiah Kuala, Darussalam, Banda Aceh</footer>`+(U.modal?`<div class="ov" onclick="if(event.target===this)A.cm()"><div class="md">${U.modal}</div></div>`:'');
 }
 
 // ---------- Formulir, galeri, lokasi, notifikasi ----------
