@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROGRAM ASRAMA USK 218-311| KOPMA B LANTAI 3</title>
+<title>SIMKIP USK | Sistem Informasi Asrama KIP-K</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d4ed8'/%3E%3Cpath d='M32 12 46 18v12c0 9-6 15-14 18-8-3-14-9-14-18V18z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{--b:#1d4ed8;--b2:#1e3a8a;--bl:#eff6ff;--bd:#dbeafe;--t:#0f172a;--m:#64748b;--r:#dc2626;--g:#15803d;--y:#b45309}
@@ -59,6 +59,17 @@ label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px}
 tr{transition:background .15s}tr:hover td{background:#f5f9ff}
 .hero{background-size:200% 200%;animation:grad 12s ease infinite}@keyframes grad{50%{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.sc{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(29,78,216,.12)}
+.sc span{display:block;color:var(--m);font-size:.8rem}.sc b{font-size:1.3rem;color:var(--b2);font-variant-numeric:tabular-nums}
+.rg{flex:0 0 auto;transform:rotate(-90deg)}.rg circle{fill:none;stroke-width:7}.rg .t{stroke:var(--bd)}.rg .v{stroke:var(--b);stroke-linecap:round;stroke-dasharray:163.4}
+.pv{animation:ringp 2.6s ease-out infinite}
+@keyframes ring{from{stroke-dashoffset:163.4}}@keyframes ringp{0%{box-shadow:0 0 0 0 rgba(29,78,216,.35)}70%,100%{box-shadow:0 0 0 12px rgba(29,78,216,0)}}@keyframes tg{from{opacity:0;transform:scale(.7)}}
+.an .rg .v{animation:ring 1.2s .3s cubic-bezier(.3,.7,.2,1) both}
+.an .sc{animation:up .5s both}.an .sc:nth-child(2){animation-delay:.08s}.an .sc:nth-child(3){animation-delay:.16s}.an .sc:nth-child(4){animation-delay:.24s}
+.an tr{animation:fade .45s both}.an tr:nth-child(2){animation-delay:.05s}.an tr:nth-child(3){animation-delay:.1s}.an tr:nth-child(4){animation-delay:.15s}.an tr:nth-child(5){animation-delay:.2s}.an tr:nth-child(6){animation-delay:.25s}.an tr:nth-child(n+7){animation-delay:.3s}
+.an .tag{animation:tg .4s .35s both}
 .im{width:100%;height:170px;object-fit:cover;display:block}
 footer{text-align:center;color:var(--m);font-size:.8rem;padding:20px 16px}
 .tc{text-align:center}
@@ -120,7 +131,7 @@ const LG='<svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x
 const logo=(z=40)=>`<span class="lg" style="width:${z}px;height:${z}px">${LG}<img src="logo-usk.jpg" alt="Logo USK" onerror="this.remove()"></span>`;
 const T0=Date.now();let splashDone=false;
 function hideSplash(){if(splashDone)return;splashDone=true;setTimeout(()=>{const x=$('#splash');if(!x)return;x.classList.add('off');setTimeout(()=>x.remove(),600)},Math.max(0,1400-(Date.now()-T0)))}
-$('#splash').innerHTML=`<div class="sr"><span class="sp">${logo(92)}</span></div><b>PROGRAM PEMBINAAN ASRAMA</b><small>Mahasiswa KIP-K Universitas Syiah Kuala</small><div class="ld"><i></i></div><small>Memuat data asrama...</small>`;
+$('#splash').innerHTML=`<div class="sr"><span class="sp">${logo(92)}</span></div><b>SIMKIP USK</b><small>Asrama KIP-K Universitas Syiah Kuala</small><div class="ld"><i></i></div><small>Memuat data asrama...</small>`;
 setTimeout(hideSplash,4500);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
@@ -128,7 +139,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const sortP=l=>[...l].sort((a,b)=>(parseInt(a.kamar)||9999)-(parseInt(b.kamar)||9999)||a.nama.localeCompare(b.nama,'id'));
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'#';
 const kasT=()=>{let m=0,k=0;S.transaksiKas.forEach(t=>t.jenis==='masuk'?m+=+t.nominal:k+=+t.nominal);return{m,k,s:m-k}};
-const av=(p,s=64)=>p.fotoProfil&&/^data:image\//.test(p.fotoProfil)?`<img src="${p.fotoProfil}" alt="Foto ${esc(p.nama)}" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;border:2px solid var(--bd);flex:0 0 auto">`:`<div style="width:${s}px;height:${s}px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto">${esc(p.nama.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>`;
+const av=(p,s=64)=>p.fotoProfil&&/^data:image\//.test(p.fotoProfil)?`<img class="${s>=64?'pv':''}" src="${p.fotoProfil}" alt="Foto ${esc(p.nama)}" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;border:2px solid var(--bd);flex:0 0 auto">`:`<div class="${s>=64?'pv':''}" style="width:${s}px;height:${s}px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto">${esc(p.nama.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>`;
 const me=()=>U.u&&U.u.role==='peserta'?S.peserta.find(p=>p.npm===U.u.id):null;
 const W=['subuh','maghrib','isya'],WL={subuh:'Subuh',maghrib:'Maghrib',isya:'Isya'};
 const st=c=>({H:'<span class="tag g">Hadir</span>',A:'<span class="tag r">Alfa</span>',I:'<span class="tag y">Izin</span>',S:'<span class="tag">Sakit</span>'}[c]||'<span class="muted">-</span>');
@@ -160,12 +171,12 @@ const sel=(n,opts,v='')=>`<select name="${n}">${opts.map(([a,b])=>`<option value
 const mSel=()=>`<select onchange="A.bln(this.value)">${MON.map((m,i)=>`<option value="${i}" ${i==U.bln?'selected':''}>${m.l}</option>`).join('')}</select>`;
 
 function header(){const u=U.u,nm=u?(u.role==='peserta'?(me()?.nama||'Peserta'):STAFF[u.id][2]):'';
- return `<header class="bar"><div><div class="brand" onclick="A.go('home')">${logo(40)}<span>PROGRAM PEMBINAAN ASRAMA<small>Mahasiswa KIP-K Universitas Syiah Kuala · Kamar 218–311</small></span></div>
+ return `<header class="bar"><div><div class="brand" onclick="A.go('home')">${logo(40)}<span>SIMKIP USK<small>Asrama KIP-K Universitas Syiah Kuala · Kamar 218–311</small></span></div>
  <div class="row" style="flex:0 0 auto">${u?`<button class="btn s o" onclick="A.go(U.u.role)">Portal ${esc(nm.split(' ')[0])}</button><button class="btn s" onclick="A.out()">Keluar</button>`:`<button class="btn s" onclick="A.lg()">Masuk</button>`}</div></div></header>`}
 
 function vHome(){const k=kasT(),hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date().getDay()];
  const info=S.informasi.filter(i=>!i.targetNpm||i.targetNpm==='ALL');
- return `<section class="hero"><div class="hh"><span class="fl">${logo(68)}</span><div><h1>Sistem Informasi Program Asrama KIP-K USK</h1><p>Periode Oktober 2026 – Juni 2027</p></div></div>
+ return `<section class="hero"><div class="hh"><span class="fl">${logo(68)}</span><div><h1>Sistem Informasi Asrama KIP-K USK</h1><p>Periode Oktober 2026 – Juni 2027</p></div></div>
  <div class="stats"><div><b>${S.peserta.length}</b><span>Jumlah Penghuni</span></div><div><b>${rp(k.s)}</b><span>Saldo Kas Asrama</span></div><div><b>${hari}</b><span>Hari Ini</span></div></div>
  ${U.u?'':'<button class="btn" onclick="A.lg()">Masuk ke Portal</button>'}</section>
  <div class="card"><h2>Program Pembinaan</h2><div class="grid">${S.programs.map(p=>`<div class="note"><b>${esc(p.judul)}</b><div>${esc(p.deskripsi)}</div></div>`).join('')}</div></div>
@@ -180,9 +191,10 @@ function kasTable(del){return `<div class="tw" style="max-height:340px;overflow:
 
 function vPeserta(){const p=me();if(!p)return'';const t=U.tab.peserta,m=MON[U.bln];
  const warns=S.informasi.filter(i=>i.tipe==='peringatan'&&(!i.targetNpm||i.targetNpm==='ALL'||i.targetNpm===p.npm)),a=alfa(p.npm),pk=S.piket.find(x=>x.kamar.includes(p.kamar));
- let h=`<div class="card row" style="flex-wrap:nowrap">${av(p)}<div style="flex:1"><h2 style="margin-bottom:4px">${esc(p.nama)}</h2><span class="tag">Kamar ${esc(p.kamar)}</span> <span class="tag">${esc(p.prodi)}</span> <span class="tag">NPM ${esc(p.npm)}</span>${pk?`<p class="muted">Jadwal piket kamar Anda: hari <b>${esc(pk.hari)}</b>, area ${esc(pk.area)}.</p>`:''}<div class="row" style="margin-top:8px"><button class="btn s o" onclick="A.nt()">Aktifkan Notifikasi</button><button class="btn s o" onclick="A.wa()">Pengingat WhatsApp</button><button class="btn s ${gpsId!==null?'d':'o'}" onclick="A.gps()">${gpsId!==null?'Hentikan Berbagi Lokasi':'Bagikan Lokasi'}</button></div>${S.lokasiPeserta[p.npm]?`<p class="muted">Lokasi terakhir dibagikan: ${esc(S.lokasiPeserta[p.npm].atText)} (${S.lokasiPeserta[p.npm].inside?'di area asrama':'di luar area asrama'}).</p>`:''}</div></div>`;
+ let h=`<div class="card row" style="flex-wrap:nowrap">${av(p)}<div style="flex:1"><div class="muted">${salam()}</div><h2 style="margin-bottom:4px">${esc(p.nama)}</h2><span class="tag">Kamar ${esc(p.kamar)}</span> <span class="tag">${esc(p.prodi)}</span> <span class="tag">NPM ${esc(p.npm)}</span>${pk?`<p class="muted">Jadwal piket kamar Anda: hari <b>${esc(pk.hari)}</b>, area ${esc(pk.area)}.</p>`:''}<div class="row" style="margin-top:8px"><button class="btn s o" onclick="A.nt()">Aktifkan Notifikasi</button><button class="btn s o" onclick="A.wa()">Pengingat WhatsApp</button><button class="btn s ${gpsId!==null?'d':'o'}" onclick="A.gps()">${gpsId!==null?'Hentikan Berbagi Lokasi':'Bagikan Lokasi'}</button></div>${S.lokasiPeserta[p.npm]?`<p class="muted">Lokasi terakhir dibagikan: ${esc(S.lokasiPeserta[p.npm].atText)} (${S.lokasiPeserta[p.npm].inside?'di area asrama':'di luar area asrama'}).</p>`:''}</div></div>`;
  if(a)h+=`<div class="note w">Perhatian: Anda tercatat <b>${a} kali Alfa</b> pada sholat berjamaah. Mohon tingkatkan kedisiplinan.</div>`;
  h+=warns.map(w=>`<div class="note w"><b>${esc(w.judul)}</b><div>${esc(w.isi)}</div></div>`).join('');
+ h+=pStats(p);
  h+=tabs([['absensi','Absensi'],['hafalan','Hafalan'],['kas','Iuran Kas'],['formulir','Formulir'],['biodata','Biodata']],t);
  if(t==='absensi'){const s=sum(p.npm,m.p),d=S.absensiHarian[p.npm]||{};let rows='';
   for(let i=1;i<=m.d;i++){const k=m.p+'-'+String(i).padStart(2,'0'),r=d[k];if(r)rows+=`<tr><td>${i}</td>${W.map(w=>`<td>${st(r[w])}</td>`).join('')}</tr>`}
@@ -197,7 +209,7 @@ function vPeserta(){const p=me();if(!p)return'';const t=U.tab.peserta,m=MON[U.bl
 
 function pForm(p,isNew){return `<form onsubmit="A.sv(event,'${isNew?'':p.npm}')"><h2>${isNew?'Tambah Penghuni':'Ubah Biodata Penghuni'}</h2>${isNew?field('npm','NPM (digunakan sebagai kata sandi)','','text','required'):`<p class="muted">NPM: ${esc(p.npm)}</p>`}${FIELDS.map(([k,l])=>field(k,l,p[k],'text',['nama','kamar','prodi'].includes(k)?'required':'')).join('')}<div class="row" style="margin-top:14px"><button class="btn">Simpan</button><button type="button" class="btn o" onclick="A.cm()">Batal</button></div></form>`}
 
-function vAdmin(){const t=U.tab.admin;let h=`<div class="card"><h2>Panel Administrator</h2><span class="muted">Kelola data ${S.peserta.length} penghuni asrama.</span></div>`+tabs([['peserta','Data Penghuni'],['absensi','Absensi'],['hafalan','Hafalan'],['info','Pengumuman'],['jadwal','Jadwal'],['formulir','Formulir'],['galeri','Galeri dan Program'],['lokasi','Lokasi']],t);
+function vAdmin(){const t=U.tab.admin;let h=`<div class="card"><h2>Panel Administrator</h2><span class="muted">Kelola data ${S.peserta.length} penghuni asrama.</span></div>`+aStats()+tabs([['peserta','Data Penghuni'],['absensi','Absensi'],['hafalan','Hafalan'],['info','Pengumuman'],['jadwal','Jadwal'],['formulir','Formulir'],['galeri','Galeri dan Program'],['lokasi','Lokasi']],t);
  if(t==='peserta'){const q=U.q.toLowerCase(),l=sortP(S.peserta).filter(p=>[p.nama,p.npm,p.kamar,p.prodi].join(' ').toLowerCase().includes(q));
   h+=`<div class="card"><div class="row"><input placeholder="Cari nama, NPM, kamar, atau program studi" value="${esc(U.q)}" onchange="A.q(this.value)"><button class="btn" onclick="A.np()">Tambah Penghuni</button></div><div class="tw"><table><tr><th>Kamar</th><th>Nama</th><th>Program Studi</th><th>Kontak Orang Tua</th><th></th></tr>${l.map(p=>`<tr><td>${esc(p.kamar)}</td><td><div class="row" style="flex-wrap:nowrap">${av(p,36)}<span>${esc(p.nama)}<div class="muted">${esc(p.npm)}</div></span></div></td><td>${esc(p.prodi)}</td><td>${esc(p.hpOrtu||'-')}</td><td><button class="btn s o" onclick="A.ep('${p.npm}')">Ubah</button></td></tr>`).join('')}</table></div></div>`}
  if(t==='absensi'){const op=['-','H','A','I','S'];
@@ -215,7 +227,7 @@ function vAdmin(){const t=U.tab.admin;let h=`<div class="card"><h2>Panel Adminis
  if(t==='formulir')h+=aForm();if(t==='galeri')h+=aGal();if(t==='lokasi')h+=aLok();
  return h}
 
-function vBend(){const t=U.tab.bendahara,k=kasT();let h=`<div class="card"><h2>Panel Bendahara</h2><p>Saldo kas saat ini: <b>${rp(k.s)}</b> · Iuran ${rp(IURAN)} per bulan</p></div>`+tabs([['iuran','Iuran Bulanan'],['catat','Catat Transaksi'],['riwayat','Riwayat']],t);
+function vBend(){const t=U.tab.bendahara,k=kasT();let h=`<div class="card"><h2>Panel Bendahara</h2><p>Saldo kas saat ini: <b>${rp(k.s)}</b> · Iuran ${rp(IURAN)} per bulan</p></div>`+bStats()+tabs([['iuran','Iuran Bulanan'],['catat','Catat Transaksi'],['riwayat','Riwayat']],t);
  if(t==='iuran'){const m=MON[U.bln];h+=`<div class="card"><div class="row"><h2 style="flex:1">Daftar Iuran</h2>${mSel()}</div><div class="tw"><table><tr><th>Kamar</th><th>Nama</th><th>Status</th><th></th></tr>${sortP(S.peserta).map(p=>{const l=!!S.iuranKas[p.npm]?.[m.l];return `<tr><td>${esc(p.kamar)}</td><td>${esc(p.nama)}</td><td>${l?'<span class="tag g">Lunas</span>':'<span class="tag r">Belum</span>'}</td><td><button class="btn s ${l?'o':''}" onclick="A.iu('${p.npm}')">${l?'Batalkan':'Tandai Lunas'}</button></td></tr>`}).join('')}</table></div></div>`}
  if(t==='catat')h+=`<div class="card"><h2>Catat Pemasukan atau Pengeluaran</h2><form onsubmit="A.tr(event)"><label>Jenis</label>${sel('jenis',[['keluar','Pengeluaran'],['masuk','Pemasukan']])}${field('tanggal','Tanggal',today(),'date','required')}${field('keterangan','Keterangan','','text','required')}${field('nominal','Nominal (Rp)','','number','required min="1"')}<p><button class="btn">Simpan</button></p></form></div>`;
  if(t==='riwayat')h+=`<div class="card"><h2>Riwayat Transaksi</h2>${kasTable(true)}</div>`;
@@ -223,10 +235,19 @@ function vBend(){const t=U.tab.bendahara,k=kasT();let h=`<div class="card"><h2>P
 
 function loginForm(){return `<form onsubmit="A.login(event)"><div class="tc">${logo(64)}</div><h2 class="tc" style="margin-top:8px">Masuk ke Portal</h2><label>Nama Pengguna</label><input name="u" required autocomplete="username" placeholder="Nama lengkap sesuai data"><label>Kata Sandi</label><input name="p" type="password" required autocomplete="current-password" placeholder="NPM (peserta) atau kata sandi pengurus"><p class="muted">Peserta masuk menggunakan nama lengkap dan NPM.</p><div class="row"><button class="btn">Masuk</button><button type="button" class="btn o" onclick="A.cm()">Batal</button></div></form>`}
 
+const salam=()=>{const h=new Date().getHours();return(h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam')+','};
+const sc=(l,v,f='n',x='')=>`<div class="sc"><div><span>${l}</span><b data-n="${v}" data-f="${f}" data-s="${x}">${f==='rp'?rp(v):f==='pc'?v+'%':v+x}</b></div></div>`;
+const rg=(l,pc)=>`<div class="sc"><svg class="rg" width="64" height="64" viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="26"/><circle class="v" cx="32" cy="32" r="26" style="stroke-dashoffset:${(163.4*(1-pc/100)).toFixed(1)}"/></svg><div><span>${l}</span><b data-n="${pc}" data-f="pc">${pc}%</b></div></div>`;
+function pStats(p){let h=0,t=0;const d=S.absensiHarian[p.npm]||{};for(const k in d)W.forEach(w=>{const c=d[k][w];if(c&&'HAIS'.includes(c)){t++;if(c==='H')h++}});
+ const hf=S.hafalan[p.npm]||{},ik=S.iuranKas[p.npm]||{};
+ return `<div class="ds">${rg('Kehadiran Sholat',t?Math.round(h/t*100):0)}${rg('Hafalan Lulus',Math.round(ALL.filter(x=>hf[x]?.lulus).length/ALL.length*100))}${sc('Iuran Lunas',MON.filter(m=>ik[m.l]).length,'n','/'+MON.length)}${sc('Total Alfa',alfa(p.npm))}</div>`}
+const aStats=()=>{const hd=S.peserta.filter(p=>W.some(w=>S.absensiHarian[p.npm]?.[today()]?.[w]==='H')).length,n='/'+S.peserta.length;return `<div class="ds">${sc('Penghuni Terdaftar',S.peserta.length)}${sc('Hadir Hari Ini',hd,'n',n)}${sc('Formulir Aktif',S.customForms.filter(f=>f.active).length)}${sc('Lokasi Terhubung',Object.keys(S.lokasiPeserta).length,'n',n)}</div>`};
+const bStats=()=>{const k=kasT(),m=MON[U.bln].l;return `<div class="ds">${sc('Saldo Kas',k.s,'rp')}${sc('Total Pemasukan',k.m,'rp')}${sc('Total Pengeluaran',k.k,'rp')}${sc('Lunas '+m,S.peserta.filter(p=>S.iuranKas[p.npm]?.[m]).length,'n','/'+S.peserta.length)}</div>`};
+function countUp(go){document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,f=e.dataset.f,x=e.dataset.s||'',fm=v=>f==='rp'?rp(v):f==='pc'?Math.round(v)+'%':Math.round(v)+x;if(!go){e.textContent=fm(n);return}const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1000);e.textContent=fm(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)})(t0)})}
 function render(){
  const an=U.an;U.an=false;let v='';if(U.view!=='home'&&!U.u)U.view='home';
  v=U.view==='peserta'?vPeserta():U.view==='admin'?vAdmin():U.view==='bendahara'?vBend():vHome();
- $('#app').innerHTML=header()+`<main class="wrap${an?' an':''}">${v}</main><footer>${logo(32)}<br>Created by Farid· Universitas Syiah Kuala, Darussalam, Banda Aceh</footer>`+(U.modal?`<div class="ov" onclick="if(event.target===this)A.cm()"><div class="md">${U.modal}</div></div>`:'');
+ $('#app').innerHTML=header()+`<main class="wrap${an?' an':''}">${v}</main><footer>${logo(32)}<br>SIMKIP USK · Universitas Syiah Kuala, Darussalam, Banda Aceh</footer>`+(U.modal?`<div class="ov" onclick="if(event.target===this)A.cm()"><div class="md">${U.modal}</div></div>`:'');countUp(an&&!matchMedia('(prefers-reduced-motion:reduce)').matches);
 }
 
 // ---------- Formulir, galeri, lokasi, notifikasi ----------
