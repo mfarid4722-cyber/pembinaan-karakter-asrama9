@@ -56,36 +56,36 @@ const SURAT=["Ad-Dhuha","Al-Insyirah","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah
 const IBADAH=["Praktik Sholat Jenazah","Hafalan dan Bacaan Doa Qunut","Hafalan Doa Sehari-hari","Hafalan Doa Setelah Sholat","Tata Cara Thaharah (Wudhu dan Tayammum)"];
 const ALL=[...SURAT,...IBADAH];
 const FIELDS=[['nama','Nama Lengkap'],['kamar','Nomor Kamar'],['prodi','Program Studi'],['ortu','Nama Orang Tua'],['hpOrtu','No. HP Orang Tua'],['alamat','Alamat Asal'],['hobi','Hobi'],['minatBakat','Minat dan Bakat'],['skill','Keterampilan'],['organisasi','Pengalaman Organisasi'],['prestasi','Prestasi']];
-const SEED=`Akbar Wahyu Saputra|260510201100019|Agribisnis|218
-Dimas Aulia|260510201100068|Agribisnis|218
-Ilham Pasaribu|260510201100008|Agribisnis|218
-Jonies|260510401100002|Peternakan|219
-Muhammad Hambali|260510401100008|Peternakan|220
-Zibran Al Fais|260510401100009|Peternakan|220
-Fahri Abdiya|260400501100003|Teknik|301
-Reihan Fitrah Firdaus|26051040100015|Peternakan|301
-Ruhul Jadid|260510401100059|Peternakan|302
-Taufik Ramadan|260510401100019|Peternakan|302
-Muhammad Zulfaizi|260510401100060|Peternakan|303
-Zulfikar|260510401100061|Peternakan|303
-Muhammad Aulia|260510401100064|Peternakan|304
-Wahyu Firman Syah|260510401100065|Peternakan|304
-Feri Setiawan|260510401100076|Peternakan|305
-Rayyan Hamdi|260510401100074|Peternakan|305
-Hikmahtul Fadila Harahap|260510401100085|Peternakan|306
-Raid Rabbani|260510401100084|Peternakan|306
-Muhammad Rizky|260510501100019|Teknologi Pangan dan Hasil Pertanian|307
-Pahrul Asri Pohan|260510401100086|Peternakan|307
-Amsal Linus Marbun|260510501100021|Teknologi Pangan dan Hasil Pertanian|308
-Zulfahri|260510501100022|Teknologi Pangan dan Hasil Pertanian|308
-M. Ikram Syahputra|260510601100012|Teknik Pertanian|309
-M. Jundi Rabbani|260510501100091|Teknologi Pangan dan Hasil Pertanian|309
-Aglin Melbern|260510105100051|Agroteknologi|310
-Jazzan Nurhakim|260510601100018|Teknik Pertanian|310
-Muhammad Khusyairi|260510601100015|Teknik Pertanian|310
-Muhammad Wahyu|260510601100056|Teknik Pertanian|311`;
+const SEED=`Akbar Wahyu Saputra|260510201100019|Agribisnis|218|Ayah: Eko Rianto (Alm), Ibu: Febriani|Takengon, Aceh Tengah, Aceh|082370578727|Mempelajari hal baru, olahraga|Berbisnis / Kewirausahaan|Kewirausahaan, komunikasi baik, adaptasi hal baru, multitasking, keuangan|INTI OSIS bidang Bendahara Umum|PASKIBRAKA Kabupaten (Penggerek bendera pasukan 8), OSIS (Bendahara Umum)
+Dimas Aulia|260510201100068|Agribisnis|218|Yuslaini|Beurawe Jln Melulu Lr 2|085277265176|Olahraga dan gaming|Public speaker dan kewirausahaan|Public speaking|Panitia acara Muqas 2025, anggota organisasi sekolah|Harapan 2 lomba pidato 3 bahasa tingkat kabupaten event PKS
+Ilham Pasaribu|260510201100008|Agribisnis|218|Ajis Pasaribu|Jl. Gatot Subroto Lk II, Kota Tebing Tinggi|08126478898|Lari, badminton, gym|Olahraga|Komunikasi interpersonal dan mudah beradaptasi|OSIS, Paskibra sekolah|Peraih nilai tertinggi TKA di sekolah bidang PPKn dengan skor 90,95
+Jonies|260510401100002|Peternakan|219|Jumadil Awal|Aceh Singkil|081269117081|Olahraga, teater, main bola|-|Manajemen waktu (mampu mengatur jadwal dan menyelesaikan tugas tepat waktu)|OSIS, Rohis, Pramuka, Komunitas Pecinta Alam Singkil|Lomba Pramuka tingkat kecamatan
+Muhammad Hambali|260510401100008|Peternakan|220|Sutrisno|Desa Pandan Sari, Kec. Simpang Kanan, Kab. Aceh Singkil|+62 813-9671-7562|Futsal dan badminton|Badminton|Bermain badminton|IPM|Juara 3 O2SN cabang badminton
+Zibran Al Fais|260510401100009|Peternakan|220|Sumarni|Lamtamot|083829613991|Main voli|Bidang peternakan|Bidang peternakan|OSIS|Tidak ada
+Fahri Abdiya|260400501100003|Teknik|301|-|-|-|-|-|-|-|-
+Reihan Fitrah Firdaus|26051040100015|Peternakan|301|Jon Junaidi|Dusun Blang Asan|085225023649|Memancing|Tidak ada|Tidak ada|Panitia sepak bola, anggota OSIS|Tidak ada
+Ruhul Jadid|260510401100059|Peternakan|302|Hamdani|Desa Durung, Aceh Besar|085381982998|Main raket, voli, lari, menonton film|Olahraga (mudah memahami gerakan olahraga)|-|Tidak ada|Tidak ada
+Taufik Ramadan|260510401100019|Peternakan|302|Bapak Muhammad Joni, Ibu Ummi Kalsum Lubis|Desa Alus-alus|081239047754|Main bola|Main bola|Keterampilan sepak bola|-|Pernah mengikuti Popda Aceh Timur dan Pra PORA Aceh Selatan
+Muhammad Zulfaizi|260510401100060|Peternakan|303|Bakri|Desa Blang Kiree, Kec. Darul Kamal, Kab. Aceh Besar|082361502602|Membaca, mendaki|Menghafal|Menghafal|OSPA (Organisasi Santri Pesantren Al Manar) bidang pendidikan dan pengajaran 2025-2026, kantin pelajar 2024-2025, panitia Mastasa|Tidak ada
+Zulfikar|260510401100061|Peternakan|303|Ramli|Desa Gunong Pulo, Kec. Kluet Utara, Kab. Aceh Selatan|085191732727|Main game, memancing|-|-|Tidak ada|Tidak ada
+Muhammad Aulia|260510401100064|Peternakan|304|Mustafa M Nur|Jl. T Munira, Desa Lam Ara, Kec. Banda Raya, Kota Banda Aceh|085275469563|Berenang|-|-|Ekskul Tahfidz di sekolah|Tahfidz 1 juz
+Wahyu Firman Syah|260510401100065|Peternakan|304|Syarbini|Sinyeu|+62 813-7715-1778|Main bola, memancing|Olahraga, bekerja di bagian lapangan|Bisa merakit sesuatu|Ketua divisi pengembangan organisasi dan pengawasan internal|Lomba hafalan dan Paskibraka
+Feri Setiawan|260510401100076|Peternakan|305|Zotli Fendi|Samadua, Aceh Selatan|085358146477|Badminton|Teknologi dan mencoba hal baru|-|-|-
+Rayyan Hamdi|260510401100074|Peternakan|305|Rudi Candra|Jln. Pasir Putih|081360495536|Bermain game|Memancing|Tidak ada|Anggota OSIS SMA|Tidak ada
+Hikmahtul Fadila Harahap|260510401100085|Peternakan|306|Sulaiman Harahap|Gampong Lae Bersih, Kec. Penanggalan, Kota Subulussalam|082225330101|Memancing, sepak bola, futsal, traveling|Olahraga, sepak bola, futsal, tenis meja, hafal Al-Qur'an|Bahasa Inggris pasif, sepak bola, futsal, tenis meja|Ikatan Pelajar Muhammadiyah, Sekolah Politik Banda Aceh|Tidak ada
+Raid Rabbani|260510401100084|Peternakan|306|Taufik|Lamrueng, Krueng Barona Jaya, Aceh Besar|+62 852-7046-4419|Futsal dan catur|Catur|-|-|-
+Muhammad Rizky|260510501100019|Teknologi Pangan dan Hasil Pertanian|307|Mukhlis|Desa Peulalu, Kec. Simpang Ulim, Kab. Aceh Timur, Aceh|081269898649|Olahraga|Olahraga|Sepak bola, bola voli, bulu tangkis|OSIM (Bendahara)|Juara 1 Voli Putra tahun 2023
+Pahrul Asri Pohan|260510401100086|Peternakan|307|Rianto Pohan|Tanjung Rejo|081265995720|Badminton|-|Badminton (cukup mahir)|OSNH (Organisasi Santri Nurul Hakim)|-
+Amsal Linus Marbun|260510501100021|Teknologi Pangan dan Hasil Pertanian|308|Mestin Marbun|Sibintang, Kec. Sosorgadong, Kab. Tapanuli Tengah, Sumatera Utara|081371291243|Memasak|Memasak|-|Tidak ada|Paskibra
+Zulfahri|260510501100022|Teknologi Pangan dan Hasil Pertanian|308|Umar / Kartina|Kab. Pidie Jaya, Kec. Trienggadeng, Desa Tuengkluet|081380194283|Futsal|Futsal (posisi penjaga gawang)|Teknik futsal|Turnamen Casablanca|-
+M. Ikram Syahputra|260510601100012|Teknik Pertanian|309|Azhar|Jalan Blang Bintang Lama, Desa Aron, Kec. Kuta Baro, Kab. Aceh Besar|082366910866|Beternak sapi|Bidang peternakan|Beternak dan memancing|Tidak ada|Juara 2 OSN Ekonomi
+M. Jundi Rabbani|260510501100091|Teknologi Pangan dan Hasil Pertanian|309|Ratna Yanti|Baroh Musa|081269057299|Lari, sepak bola, badminton|Hafal Al-Qur'an|-|Forum Santri MUQ Pidie|Harapan 3 Tahfiz 10 Juz Kabupaten Pidie Jaya
+Aglin Melbern|260510105100051|Agroteknologi|310|-|-|-|-|-|-|-|-
+Jazzan Nurhakim|260510601100018|Teknik Pertanian|310|M. Rajab Ibrahim|Aceh Utara|081360499843|Membaca|Silat|Silat|Pramuka|Olimpiade Kebumian
+Muhammad Khusyairi|260510601100015|Teknik Pertanian|310|Ismail dan Anidar|Babah Krueng|+62 852-6246-4291|Lari|Olahraga, public speaking|Atletik, public speaking|Ketua OSIS, Korlap APPJ, Bendahara Meuligoe Fest, Ketua Pramuka, Duta Siswa Pidie Jaya, Paskibraka, anggota Pelajar Islam Indonesia (PII)|KAMTIBMAS 2023, OSN Kimia Provinsi 2025, OSN Kimia Kabupaten 2025, O2SN Kabupaten 2024
+Muhammad Wahyu|260510601100056|Teknik Pertanian|311|Effendi / Meri Susanti|Mee Teungoh|085352254809|Memancing|Bela diri|-|Ketua kelas|-`;
 const PIKET0=[["Senin","Kamar 218 & 219","Akbar Wahyu Saputra & Jonies","Koridor Lantai 2 dan Tangga Utama"],["Selasa","Kamar 220 & 301","Zibran Al Fais & Fahri Abdiya","Mushalla dan Tempat Wudhu"],["Rabu","Kamar 302 & 303","Taufik Ramadan & M. Zulfaizi","Koridor Lantai 3 Barat"],["Kamis","Kamar 304 & 305","Wahyu Firman & Rayyan Hamdi","Koridor Lantai 3 Timur"],["Jumat","Kamar 306 & 307","Hikmahtul Fadila & Pahrul Asri","Halaman Depan dan Parkiran"],["Sabtu","Kamar 308 & 309","Amsal Linus & M. Ikram","Ruang Diskusi dan Dapur"],["Minggu","Kamar 310 & 311","Aglin Melbern & M. Wahyu","Kebersihan Menyeluruh"]].map(([hari,kamar,koordinator,area])=>({hari,kamar,koordinator,area}));
-const def=()=>({peserta:SEED.split('\n').map(l=>{const[nama,npm,prodi,kamar]=l.split('|');return{nama,npm,prodi,kamar}}),informasi:[],berkas:[],piket:PIKET0,kultum:[],transaksiKas:[],absensiHarian:{},hafalan:{},iuranKas:{}});
+const def=()=>({peserta:SEED.split('\n').map(l=>{const a=l.split('|'),o={};['nama','npm','prodi','kamar','ortu','alamat','hpOrtu','hobi','minatBakat','skill','organisasi','prestasi'].forEach((k,i)=>o[k]=a[i]||'-');return o}),informasi:[],berkas:[],piket:PIKET0,kultum:[],transaksiKas:[],absensiHarian:{},hafalan:{},iuranKas:{}});
 
 let S=def(),U={view:'home',tab:{peserta:'absensi',admin:'peserta',bendahara:'iuran'},bln:0,tgl:'2026-10-01',q:'',hp:'',u:null,modal:''};
 try{const c=JSON.parse(localStorage.getItem(KEY));if(c)S={...S,...c}}catch(e){}
@@ -98,6 +98,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const sortP=l=>[...l].sort((a,b)=>(parseInt(a.kamar)||9999)-(parseInt(b.kamar)||9999)||a.nama.localeCompare(b.nama,'id'));
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'#';
 const kasT=()=>{let m=0,k=0;S.transaksiKas.forEach(t=>t.jenis==='masuk'?m+=+t.nominal:k+=+t.nominal);return{m,k,s:m-k}};
+const av=(p,s=64)=>p.fotoProfil&&/^data:image\//.test(p.fotoProfil)?`<img src="${p.fotoProfil}" alt="Foto ${esc(p.nama)}" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;border:2px solid var(--bd);flex:0 0 auto">`:`<div style="width:${s}px;height:${s}px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto">${esc(p.nama.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>`;
 const me=()=>U.u&&U.u.role==='peserta'?S.peserta.find(p=>p.npm===U.u.id):null;
 const W=['subuh','maghrib','isya'],WL={subuh:'Subuh',maghrib:'Maghrib',isya:'Isya'};
 const st=c=>({H:'<span class="tag g">Hadir</span>',A:'<span class="tag r">Alfa</span>',I:'<span class="tag y">Izin</span>',S:'<span class="tag">Sakit</span>'}[c]||'<span class="muted">-</span>');
@@ -117,7 +118,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
  const db=F.getFirestore(app),ref=F.doc(db,'simkip_usk_218_311','master_data_2026_2027');setDocFn=F.setDoc;
  const snap=await F.getDoc(ref);if(!snap.exists())await F.setDoc(ref,S);
  REF=ref;
- F.onSnapshot(ref,d=>{if(!d.exists())return;const r=d.data(),df=def();S={...df,...r};['peserta','informasi','berkas','piket','kultum','transaksiKas'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=df[k]});persist();
+ F.onSnapshot(ref,d=>{if(!d.exists())return;const r=d.data(),df=def();S={...df,...r};['peserta','informasi','berkas','piket','kultum','transaksiKas'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=df[k]});let fix=false;df.peserta.forEach(d=>{const x=S.peserta.find(p=>p.npm===d.npm);if(!x){S.peserta.push(d);fix=true}else for(const k in d)if(x[k]===undefined){x[k]=d[k];fix=true}});if(fix)setDocFn(ref,{peserta:S.peserta},{merge:true}).catch(()=>{});persist();
   const a=document.activeElement;if(U.modal||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))dirty=true;else render()});
 }catch(e){console.warn('Mode lokal:',e.message)}})();
 document.addEventListener('focusout',()=>{if(dirty&&!U.modal)setTimeout(()=>{const a=document.activeElement;if(!a||!/INPUT|SELECT|TEXTAREA/.test(a.tagName)){dirty=false;render()}},200)});
@@ -147,7 +148,7 @@ function kasTable(del){return `<div class="tw" style="max-height:340px;overflow:
 
 function vPeserta(){const p=me();if(!p)return'';const t=U.tab.peserta,m=MON[U.bln];
  const warns=S.informasi.filter(i=>i.tipe==='peringatan'&&(!i.targetNpm||i.targetNpm==='ALL'||i.targetNpm===p.npm)),a=alfa(p.npm),pk=S.piket.find(x=>x.kamar.includes(p.kamar));
- let h=`<div class="card"><h2>${esc(p.nama)}</h2><span class="tag">Kamar ${esc(p.kamar)}</span> <span class="tag">${esc(p.prodi)}</span> <span class="tag">NPM ${esc(p.npm)}</span>${pk?`<p class="muted">Jadwal piket kamar Anda: hari <b>${esc(pk.hari)}</b>, area ${esc(pk.area)}.</p>`:''}</div>`;
+ let h=`<div class="card row" style="flex-wrap:nowrap">${av(p)}<div style="flex:1"><h2 style="margin-bottom:4px">${esc(p.nama)}</h2><span class="tag">Kamar ${esc(p.kamar)}</span> <span class="tag">${esc(p.prodi)}</span> <span class="tag">NPM ${esc(p.npm)}</span>${pk?`<p class="muted">Jadwal piket kamar Anda: hari <b>${esc(pk.hari)}</b>, area ${esc(pk.area)}.</p>`:''}</div></div>`;
  if(a)h+=`<div class="note w">Perhatian: Anda tercatat <b>${a} kali Alfa</b> pada sholat berjamaah. Mohon tingkatkan kedisiplinan.</div>`;
  h+=warns.map(w=>`<div class="note w"><b>${esc(w.judul)}</b><div>${esc(w.isi)}</div></div>`).join('');
  h+=tabs([['absensi','Absensi'],['hafalan','Hafalan'],['kas','Iuran Kas'],['biodata','Biodata']],t);
@@ -158,14 +159,14 @@ function vPeserta(){const p=me();if(!p)return'';const t=U.tab.peserta,m=MON[U.bl
  if(t==='hafalan'){const hf=S.hafalan[p.npm]||{},n=ALL.filter(x=>hf[x]?.lulus).length,pc=Math.round(n/ALL.length*100);
   h+=`<div class="card"><h2>Progres Hafalan dan Praktik Ibadah</h2><p>${n} dari ${ALL.length} materi (${pc}%)</p><div class="bar-p"><i style="width:${pc}%"></i></div><div class="grid" style="margin-top:12px">${ALL.map(x=>`<div class="row"><span>${esc(x)}</span>${hf[x]?.lulus?'<span class="tag g" style="flex:0">Lulus</span>':'<span class="tag" style="flex:0">Belum</span>'}</div>`).join('')}</div></div>`}
  if(t==='kas'){const ik=S.iuranKas[p.npm]||{};h+=`<div class="card"><h2>Iuran Kas Bulanan (${rp(IURAN)} per bulan)</h2><div class="grid">${MON.map(m=>`<div class="note ${ik[m.l]?'':'w'}"><b>${m.l}</b><br>${ik[m.l]?'<span class="tag g">Lunas</span>':'<span class="tag r">Belum Lunas</span>'}</div>`).join('')}</div></div><div class="card"><h2>Mutasi Kas Terbaru</h2>${kasTable(false)}</div>`}
- if(t==='biodata')h+=`<div class="card"><h2>Biodata Mahasiswa</h2><form onsubmit="A.sv(event,'${p.npm}')">${FIELDS.map(([k,l])=>k==='nama'?field(k,l,p[k],'text','readonly'):field(k,l,p[k])).join('')}<p><button class="btn">Simpan Biodata</button></p></form></div>`;
+ if(t==='biodata')h+=`<div class="card"><h2>Biodata Mahasiswa</h2><div class="row" style="flex-wrap:nowrap">${av(p,80)}<label class="btn o s" style="margin:0;flex:0 0 auto;cursor:pointer">Ganti Foto<input type="file" accept="image/*" hidden onchange="A.ft(event)"></label></div><form onsubmit="A.sv(event,'${p.npm}')">${FIELDS.map(([k,l])=>k==='nama'?field(k,l,p[k],'text','readonly'):field(k,l,p[k])).join('')}<p><button class="btn">Simpan Biodata</button></p></form></div>`;
  return h}
 
 function pForm(p,isNew){return `<form onsubmit="A.sv(event,'${isNew?'':p.npm}')"><h2>${isNew?'Tambah Penghuni':'Ubah Biodata Penghuni'}</h2>${isNew?field('npm','NPM (digunakan sebagai kata sandi)','','text','required'):`<p class="muted">NPM: ${esc(p.npm)}</p>`}${FIELDS.map(([k,l])=>field(k,l,p[k],'text',['nama','kamar','prodi'].includes(k)?'required':'')).join('')}<div class="row" style="margin-top:14px"><button class="btn">Simpan</button><button type="button" class="btn o" onclick="A.cm()">Batal</button></div></form>`}
 
 function vAdmin(){const t=U.tab.admin;let h=`<div class="card"><h2>Panel Administrator</h2><span class="muted">Kelola data ${S.peserta.length} penghuni asrama.</span></div>`+tabs([['peserta','Data Penghuni'],['absensi','Absensi'],['hafalan','Hafalan'],['info','Pengumuman'],['jadwal','Jadwal']],t);
  if(t==='peserta'){const q=U.q.toLowerCase(),l=sortP(S.peserta).filter(p=>[p.nama,p.npm,p.kamar,p.prodi].join(' ').toLowerCase().includes(q));
-  h+=`<div class="card"><div class="row"><input placeholder="Cari nama, NPM, kamar, atau program studi" value="${esc(U.q)}" onchange="A.q(this.value)"><button class="btn" onclick="A.np()">Tambah Penghuni</button></div><div class="tw"><table><tr><th>Kamar</th><th>Nama</th><th>Program Studi</th><th>Kontak Orang Tua</th><th></th></tr>${l.map(p=>`<tr><td>${esc(p.kamar)}</td><td>${esc(p.nama)}<div class="muted">${esc(p.npm)}</div></td><td>${esc(p.prodi)}</td><td>${esc(p.hpOrtu||'-')}</td><td><button class="btn s o" onclick="A.ep('${p.npm}')">Ubah</button></td></tr>`).join('')}</table></div></div>`}
+  h+=`<div class="card"><div class="row"><input placeholder="Cari nama, NPM, kamar, atau program studi" value="${esc(U.q)}" onchange="A.q(this.value)"><button class="btn" onclick="A.np()">Tambah Penghuni</button></div><div class="tw"><table><tr><th>Kamar</th><th>Nama</th><th>Program Studi</th><th>Kontak Orang Tua</th><th></th></tr>${l.map(p=>`<tr><td>${esc(p.kamar)}</td><td><div class="row" style="flex-wrap:nowrap">${av(p,36)}<span>${esc(p.nama)}<div class="muted">${esc(p.npm)}</div></span></div></td><td>${esc(p.prodi)}</td><td>${esc(p.hpOrtu||'-')}</td><td><button class="btn s o" onclick="A.ep('${p.npm}')">Ubah</button></td></tr>`).join('')}</table></div></div>`}
  if(t==='absensi'){const op=['-','H','A','I','S'];
   h+=`<div class="card"><h2>Input Absensi Sholat Harian</h2><div class="row"><input type="date" value="${U.tgl}" min="2026-10-01" max="2027-06-30" onchange="A.tgl(this.value)"><button class="btn" onclick="A.allH()">Hadirkan Semua</button></div><p class="muted">H = Hadir, A = Alfa, I = Izin, S = Sakit</p>
   <div class="tw"><table><tr><th>Kamar</th><th>Nama</th>${W.map(w=>`<th>${WL[w]}</th>`).join('')}</tr>${sortP(S.peserta).map(p=>{const r=S.absensiHarian[p.npm]?.[U.tgl]||{};return `<tr><td>${esc(p.kamar)}</td><td>${esc(p.nama)}</td>${W.map(w=>`<td><select onchange="A.ab('${p.npm}','${w}',this.value)">${op.map(c=>`<option ${c===(r[w]||'-')?'selected':''}>${c}</option>`).join('')}</select></td>`).join('')}</tr>`}).join('')}</table></div></div>
@@ -206,6 +207,7 @@ const A=window.A={
   sessionStorage.setItem('simkip_u',JSON.stringify(U.u));U.view=U.u.role;U.modal='';render();toast('Berhasil masuk.')},
  np:()=>{U.modal=pForm({},true);render()},
  ep:n=>{U.modal=pForm(S.peserta.find(p=>p.npm===n),false);render()},
+ ft(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.peserta.find(p=>p.npm===U.u.id).fotoProfil=c.toDataURL('image/jpeg',.72);save({peserta:S.peserta},'Foto profil berhasil diperbarui.')};im.onerror=()=>toast('Berkas bukan gambar yang valid.');im.src=r.result};r.readAsDataURL(f)},
  sv(e,npm){const f=fd(e);U.modal='';
   if(npm){const i=S.peserta.findIndex(p=>p.npm===npm);S.peserta[i]={...S.peserta[i],...f,nama:U.u.role==='peserta'?S.peserta[i].nama:f.nama}}
   else{f.npm=f.npm.trim();if(S.peserta.some(p=>p.npm===f.npm))return toast('NPM sudah terdaftar.');S.peserta.push(f)}
