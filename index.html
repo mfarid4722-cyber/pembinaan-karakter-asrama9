@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIMKIP USK | Sistem Informasi Asrama KIP-K</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d4ed8'/%3E%3Cpath d='M32 12 46 18v12c0 9-6 15-14 18-8-3-14-9-14-18V18z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{--b:#1d4ed8;--b2:#1e3a8a;--bl:#eff6ff;--bd:#dbeafe;--t:#0f172a;--m:#64748b;--r:#dc2626;--g:#15803d;--y:#b45309}
 *{box-sizing:border-box}
@@ -39,12 +40,32 @@ label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px}
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
 .md{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--b2);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none}
+.lg{position:relative;display:inline-block;flex:0 0 auto}.lg svg,.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.lg img{background:#fff;border-radius:50%}
+.brand{display:flex;align-items:center;gap:10px}
+.hh{display:flex;align-items:center;gap:14px;margin-bottom:16px}.hh p{margin:4px 0 0}.fl{animation:flt 3.2s ease-in-out infinite}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#fff,var(--bd));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:opacity .5s,visibility .5s}
+#splash.off{opacity:0;visibility:hidden}#splash b{font-size:1.5rem;color:var(--b2);margin-top:8px}#splash small{color:var(--m)}
+.sr{position:relative;padding:16px;border-radius:50%}.sr::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--b);animation:spin 1s linear infinite}
+.sp{display:block;animation:pulse 1.6s ease-in-out infinite}
+.ld{width:170px;height:5px;background:var(--bd);border-radius:5px;overflow:hidden;margin-top:6px}.ld i{display:block;width:40%;height:100%;background:var(--b);border-radius:5px;animation:ld 1.1s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.08)}}@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes flt{50%{transform:translateY(-5px)}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}}@keyframes grow{from{width:0}}
+.an>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}.an>:nth-child(2){animation-delay:.07s}.an>:nth-child(3){animation-delay:.14s}.an>:nth-child(4){animation-delay:.21s}.an>:nth-child(5){animation-delay:.28s}.an>:nth-child(n+6){animation-delay:.34s}
+.an .bar-p i{animation:grow .9s .3s ease both}
+.ov{animation:fade .2s}.md{animation:pop .28s cubic-bezier(.2,.7,.2,1)}
+.card,.note,.btn,.tabs button{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.card:hover{box-shadow:0 10px 26px rgba(29,78,216,.10)}.note:hover{transform:translateX(3px)}.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.96)}.tabs button:hover{background:var(--bl)}.tabs button.on:hover{background:var(--b2)}
+tr{transition:background .15s}tr:hover td{background:#f5f9ff}
+.hero{background-size:200% 200%;animation:grad 12s ease infinite}@keyframes grad{50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .im{width:100%;height:170px;object-fit:cover;display:block}
 footer{text-align:center;color:var(--m);font-size:.8rem;padding:20px 16px}
 .tc{text-align:center}
 </style>
 </head>
 <body>
+<div id="splash"></div>
 <div id="app"></div>
 <div id="toast"></div>
 <script type="module">
@@ -90,11 +111,17 @@ const PROG0=[["Sholat Berjamaah Tiga Waktu","Pembiasaan sholat Subuh, Maghrib, d
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],HQ={lat:5.5701,lng:95.3694},RAD=500;
 const def=()=>({peserta:SEED.split('\n').map(l=>{const a=l.split('|'),o={};['nama','npm','prodi','kamar','ortu','alamat','hpOrtu','hobi','minatBakat','skill','organisasi','prestasi'].forEach((k,i)=>o[k]=a[i]||'-');return o}),informasi:[],berkas:[],piket:PIKET0,kultum:[],transaksiKas:[],absensiHarian:{},hafalan:{},iuranKas:{},customForms:[],formResponses:{},lokasiPeserta:{},programs:PROG0,dokumentasi:[]});
 
-let S=def(),U={view:'home',tab:{peserta:'absensi',admin:'peserta',bendahara:'iuran'},bln:0,tgl:'2026-10-01',q:'',hp:'',u:null,modal:''};
+let S=def(),U={view:'home',tab:{peserta:'absensi',admin:'peserta',bendahara:'iuran'},bln:0,tgl:'2026-10-01',q:'',hp:'',u:null,modal:'',an:true};
 try{const c=JSON.parse(localStorage.getItem(KEY));if(c)S={...S,...c}}catch(e){}
 try{U.u=JSON.parse(sessionStorage.getItem('simkip_u'));if(U.u)U.view=U.u.role}catch(e){}
 
 const $=s=>document.querySelector(s);
+const LG='<svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg)"/><path d="M32 12 46 18v12c0 9-6 15-14 18-8-3-14-9-14-18V18z" fill="#fff"/><path d="M32 21v21M24 26c4 0 6 1 8 3 2-2 4-3 8-3v12c-4 0-6 1-8 3-2-2-4-3-8-3z" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>';
+const logo=(z=40)=>`<span class="lg" style="width:${z}px;height:${z}px">${LG}<img src="logo-usk.jpg" alt="Logo USK" onerror="this.remove()"></span>`;
+const T0=Date.now();let splashDone=false;
+function hideSplash(){if(splashDone)return;splashDone=true;setTimeout(()=>{const x=$('#splash');if(!x)return;x.classList.add('off');setTimeout(()=>x.remove(),600)},Math.max(0,1400-(Date.now()-T0)))}
+$('#splash').innerHTML=`<div class="sr"><span class="sp">${logo(92)}</span></div><b>SIMKIP USK</b><small>Asrama KIP-K Universitas Syiah Kuala</small><div class="ld"><i></i></div><small>Memuat data asrama...</small>`;
+setTimeout(hideSplash,4500);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -121,9 +148,9 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
  const db=F.getFirestore(app),ref=F.doc(db,'simkip_usk_218_311','master_data_2026_2027');setDocFn=F.setDoc;
  const snap=await F.getDoc(ref);if(!snap.exists())await F.setDoc(ref,S);
  REF=ref;
- F.onSnapshot(ref,d=>{if(!d.exists())return;const r=d.data(),df=def();S={...df,...r};['peserta','informasi','berkas','piket','kultum','transaksiKas','programs','dokumentasi','customForms'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=df[k]});let fix=false;df.peserta.forEach(d=>{const x=S.peserta.find(p=>p.npm===d.npm);if(!x){S.peserta.push(d);fix=true}else for(const k in d)if(x[k]===undefined){x[k]=d[k];fix=true}});if(fix)setDocFn(ref,{peserta:S.peserta},{merge:true}).catch(()=>{});persist();
+ F.onSnapshot(ref,d=>{hideSplash();if(!d.exists())return;const r=d.data(),df=def();S={...df,...r};['peserta','informasi','berkas','piket','kultum','transaksiKas','programs','dokumentasi','customForms'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=df[k]});let fix=false;df.peserta.forEach(d=>{const x=S.peserta.find(p=>p.npm===d.npm);if(!x){S.peserta.push(d);fix=true}else for(const k in d)if(x[k]===undefined){x[k]=d[k];fix=true}});if(fix)setDocFn(ref,{peserta:S.peserta},{merge:true}).catch(()=>{});persist();
   const a=document.activeElement;if(U.modal||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))dirty=true;else render()});
-}catch(e){console.warn('Mode lokal:',e.message)}})();
+}catch(e){console.warn('Mode lokal:',e.message);hideSplash()}})();
 document.addEventListener('focusout',()=>{if(dirty&&!U.modal)setTimeout(()=>{const a=document.activeElement;if(!a||!/INPUT|SELECT|TEXTAREA/.test(a.tagName)){dirty=false;render()}},200)});
 
 // ---------- Tampilan ----------
@@ -133,12 +160,12 @@ const sel=(n,opts,v='')=>`<select name="${n}">${opts.map(([a,b])=>`<option value
 const mSel=()=>`<select onchange="A.bln(this.value)">${MON.map((m,i)=>`<option value="${i}" ${i==U.bln?'selected':''}>${m.l}</option>`).join('')}</select>`;
 
 function header(){const u=U.u,nm=u?(u.role==='peserta'?(me()?.nama||'Peserta'):STAFF[u.id][2]):'';
- return `<header class="bar"><div><div class="brand" onclick="A.go('home')">SIMKIP USK<small>Asrama KIP-K Universitas Syiah Kuala · Kamar 218–311</small></div>
+ return `<header class="bar"><div><div class="brand" onclick="A.go('home')">${logo(40)}<span>SIMKIP USK<small>Asrama KIP-K Universitas Syiah Kuala · Kamar 218–311</small></span></div>
  <div class="row" style="flex:0 0 auto">${u?`<button class="btn s o" onclick="A.go(U.u.role)">Portal ${esc(nm.split(' ')[0])}</button><button class="btn s" onclick="A.out()">Keluar</button>`:`<button class="btn s" onclick="A.lg()">Masuk</button>`}</div></div></header>`}
 
 function vHome(){const k=kasT(),hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date().getDay()];
  const info=S.informasi.filter(i=>!i.targetNpm||i.targetNpm==='ALL');
- return `<section class="hero"><h1>Sistem Informasi Asrama KIP-K USK</h1><p>Periode Oktober 2026 – Juni 2027</p>
+ return `<section class="hero"><div class="hh"><span class="fl">${logo(68)}</span><div><h1>Sistem Informasi Asrama KIP-K USK</h1><p>Periode Oktober 2026 – Juni 2027</p></div></div>
  <div class="stats"><div><b>${S.peserta.length}</b><span>Jumlah Penghuni</span></div><div><b>${rp(k.s)}</b><span>Saldo Kas Asrama</span></div><div><b>${hari}</b><span>Hari Ini</span></div></div>
  ${U.u?'':'<button class="btn" onclick="A.lg()">Masuk ke Portal</button>'}</section>
  <div class="card"><h2>Program Pembinaan</h2><div class="grid">${S.programs.map(p=>`<div class="note"><b>${esc(p.judul)}</b><div>${esc(p.deskripsi)}</div></div>`).join('')}</div></div>
@@ -194,12 +221,12 @@ function vBend(){const t=U.tab.bendahara,k=kasT();let h=`<div class="card"><h2>P
  if(t==='riwayat')h+=`<div class="card"><h2>Riwayat Transaksi</h2>${kasTable(true)}</div>`;
  return h}
 
-function loginForm(){return `<form onsubmit="A.login(event)"><h2>Masuk ke Portal</h2><label>Nama Pengguna</label><input name="u" required autocomplete="username" placeholder="Nama lengkap sesuai data"><label>Kata Sandi</label><input name="p" type="password" required autocomplete="current-password" placeholder="NPM (peserta) atau kata sandi pengurus"><p class="muted">Peserta masuk menggunakan nama lengkap dan NPM.</p><div class="row"><button class="btn">Masuk</button><button type="button" class="btn o" onclick="A.cm()">Batal</button></div></form>`}
+function loginForm(){return `<form onsubmit="A.login(event)"><div class="tc">${logo(64)}</div><h2 class="tc" style="margin-top:8px">Masuk ke Portal</h2><label>Nama Pengguna</label><input name="u" required autocomplete="username" placeholder="Nama lengkap sesuai data"><label>Kata Sandi</label><input name="p" type="password" required autocomplete="current-password" placeholder="NPM (peserta) atau kata sandi pengurus"><p class="muted">Peserta masuk menggunakan nama lengkap dan NPM.</p><div class="row"><button class="btn">Masuk</button><button type="button" class="btn o" onclick="A.cm()">Batal</button></div></form>`}
 
 function render(){
- let v='';if(U.view!=='home'&&!U.u)U.view='home';
+ const an=U.an;U.an=false;let v='';if(U.view!=='home'&&!U.u)U.view='home';
  v=U.view==='peserta'?vPeserta():U.view==='admin'?vAdmin():U.view==='bendahara'?vBend():vHome();
- $('#app').innerHTML=header()+`<main class="wrap">${v}</main><footer>SIMKIP USK · Universitas Syiah Kuala, Darussalam, Banda Aceh</footer>`+(U.modal?`<div class="ov" onclick="if(event.target===this)A.cm()"><div class="md">${U.modal}</div></div>`:'');
+ $('#app').innerHTML=header()+`<main class="wrap${an?' an':''}">${v}</main><footer>${logo(32)}<br>SIMKIP USK · Universitas Syiah Kuala, Darussalam, Banda Aceh</footer>`+(U.modal?`<div class="ov" onclick="if(event.target===this)A.cm()"><div class="md">${U.modal}</div></div>`:'');
 }
 
 // ---------- Formulir, galeri, lokasi, notifikasi ----------
@@ -221,13 +248,13 @@ function piketNotif(force){const p=me();if(!p||!('Notification' in window)||Noti
 // ---------- Aksi ----------
 const fd=e=>{e.preventDefault();return Object.fromEntries(new FormData(e.target))};
 const A=window.A={
- tab:k=>{U.tab[U.view]=k;render()},go:v=>{U.view=v;render();scrollTo(0,0)},bln:i=>{U.bln=+i;render()},q:v=>{U.q=v;render()},tgl:v=>{if(v)U.tgl=v;render()},hp:v=>{U.hp=v;render()},
+ tab:k=>{U.tab[U.view]=k;U.an=true;render()},go:v=>{U.view=v;U.an=true;render();scrollTo(0,0)},bln:i=>{U.bln=+i;render()},q:v=>{U.q=v;render()},tgl:v=>{if(v)U.tgl=v;render()},hp:v=>{U.hp=v;render()},
  lg:()=>{U.modal=loginForm();render()},cm:()=>{U.modal='';render();if(dirty){dirty=false}},
- out:()=>{gpsStop();U.u=null;U.view='home';sessionStorage.removeItem('simkip_u');render();toast('Anda telah keluar.')},
+ out:()=>{gpsStop();U.u=null;U.view='home';U.an=true;sessionStorage.removeItem('simkip_u');render();toast('Anda telah keluar.')},
  login(e){const f=fd(e),u=f.u.trim().toLowerCase(),p=f.p.trim(),s=STAFF[u];
   if(s&&s[0]===p)U.u={role:s[1],id:u};
   else{const x=S.peserta.find(x=>x.nama.trim().toLowerCase()===u&&x.npm===p);if(!x)return toast('Nama pengguna atau kata sandi tidak sesuai.');U.u={role:'peserta',id:x.npm}}
-  sessionStorage.setItem('simkip_u',JSON.stringify(U.u));U.view=U.u.role;U.modal='';render();toast('Berhasil masuk.')},
+  sessionStorage.setItem('simkip_u',JSON.stringify(U.u));U.view=U.u.role;U.modal='';U.an=true;render();toast('Berhasil masuk.')},
  np:()=>{U.modal=pForm({},true);render()},
  ep:n=>{U.modal=pForm(S.peserta.find(p=>p.npm===n),false);render()},
  ft(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.peserta.find(p=>p.npm===U.u.id).fotoProfil=c.toDataURL('image/jpeg',.72);save({peserta:S.peserta},'Foto profil berhasil diperbarui.')};im.onerror=()=>toast('Berkas bukan gambar yang valid.');im.src=r.result};r.readAsDataURL(f)},
